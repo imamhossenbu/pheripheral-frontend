@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 // app/staff/orders/page.tsx — Server Component
 
 import Link from 'next/link';

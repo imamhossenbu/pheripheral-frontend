@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 
 import { ReviewsClient } from "@/components/admin/review/ReviewClient";
 import { reviewService, ReviewStatus } from "@/lib/api/reviewApi";

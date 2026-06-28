@@ -1,5 +1,5 @@
 // app/staff/reviews/page.tsx — Server Component
-'use server';
+export const dynamic = "force-dynamic";
 
 import Link from 'next/link';
 import { fetchReviews, ReviewQueryParams, ReviewStatus,

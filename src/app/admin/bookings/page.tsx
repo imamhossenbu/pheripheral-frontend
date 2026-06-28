@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import React from "react";
 import { bookingApiServer } from "@/lib/api/bookingApi";
 import { BookingTableRow } from "@/components/admin/booking/BookingTableRow";

@@ -151,7 +151,7 @@ function OrderDetailModal({ order, onClose, onDownload }: {
                 </div>
 
                 {/* Payments */}
-                {order.payments?.length > 0 && (
+                {(order.payments?.length ?? 0) > 0 && (
                     <div>
                         <p className="text-label mb-3">Payments</p>
                         <div className="space-y-2">

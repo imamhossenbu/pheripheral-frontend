@@ -172,7 +172,7 @@ function TreeNode({
   onAddChild: (parentId: string) => void;
 }) {
   const [collapsed, setCollapsed] = useState(false);
-  const hasChildren = node.subCategories?.length > 0;
+  const hasChildren = (node.subCategories?.length ?? 0) > 0;
   const deviceCount = node.devices?.length ?? 0;
 
   // count all descendants

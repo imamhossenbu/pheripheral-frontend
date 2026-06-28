@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 // app/staff/fines/page.tsx — Server Component
 
 import { WaiveAction } from '@/components/staff/fines/WaiveActions';

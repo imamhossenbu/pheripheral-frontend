@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 // import { Suspense } from "react";
 // import { getDevices } from "@/lib/api/device.api";
 // import DeviceFilters from "@/components/admin/devices/DeviceFilters";

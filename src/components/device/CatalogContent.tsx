@@ -158,7 +158,7 @@ export default function CatalogContent({
                       </span>
                       <span className="flex items-center">
                         <Tag className="w-3 h-3 mr-1 text-brand-400" />
-                        {device.category.name}
+                        {device.category?.name ?? "—"}
                       </span>
                     </div>
                   </div>

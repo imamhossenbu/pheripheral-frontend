@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { fetchBorrows } from '@/lib/staff/borrow-api';
 import { fetchFines, fetchReviews } from '@/lib/staff/misc-api';
 import { fetchOrders } from '@/lib/staff/order-api';

@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import UserFilters from "@/components/admin/users/UserFilters";
 import { UserPageHeader } from "@/components/admin/users/UserPageHeader";
 import UserStats from "@/components/admin/users/UserStats";

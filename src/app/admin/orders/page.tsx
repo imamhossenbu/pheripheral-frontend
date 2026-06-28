@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 // app/admin/orders/page.tsx
 import { Suspense } from "react";
 import { orderService } from "@/lib/api/OrderApi";

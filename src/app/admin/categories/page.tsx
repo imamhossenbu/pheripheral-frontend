@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { Suspense } from "react";
 import { getCategoryTree, getCategories } from "@/lib/api/category.api";
 import CategoryTree from "@/components/admin/categoy/CategoryTree";

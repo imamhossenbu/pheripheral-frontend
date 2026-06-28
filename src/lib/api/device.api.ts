@@ -169,9 +169,9 @@ export async function createDevice(
     });
   }
 
-  for (const pair of form.entries()) {
-    console.log(pair[0], pair[1]);
-  }
+  form.forEach((value, key) => {
+    console.log(key, value);
+  });
 
   const res = await api.post<Device>("/devices", form);
   return res.data;

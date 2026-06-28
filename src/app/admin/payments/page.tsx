@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 // app/admin/payments/page.tsx  — Server Component
 
 import { Suspense } from "react";

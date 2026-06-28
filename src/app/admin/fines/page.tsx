@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { FilterHeader } from "@/components/admin/fine/FilterHeader";
 import { FineTableRow } from "@/components/admin/fine/FineTableRow";
 import { Pagination } from "@/components/admin/fine/Pagination";

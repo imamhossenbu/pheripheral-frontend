@@ -156,7 +156,7 @@ function DeviceDetailDrawer({ device, onClose }: { device: Device; onClose: () =
                 )}
 
                 {/* Variants */}
-                {device?.variants?.length > 0 && (
+                {device.variants && device.variants.length > 0 && (
                     <>
                         <div className="flex items-center gap-3 mb-3">
                             <span className="text-overline">Variants</span>
@@ -183,7 +183,7 @@ function DeviceDetailDrawer({ device, onClose }: { device: Device; onClose: () =
                 )}
 
                 {/* Images */}
-                {device.images?.length > 1 && (
+                {(device.images?.length ?? 0) > 1 && (
                     <>
                         <div className="flex items-center gap-3 mb-3">
                             <span className="text-overline">Images</span>

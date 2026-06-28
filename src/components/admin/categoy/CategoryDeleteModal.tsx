@@ -14,7 +14,7 @@ export default function CategoryDeleteModal({ category, onClose, onDeleted }: Pr
     const [error, setError] = useState<string | null>(null);
     const [isPending, startTransition] = useTransition();
 
-    const hasChildren = category.subCategories?.length > 0;
+    const hasChildren = (category.subCategories?.length ?? 0) > 0;
     const hasDevices = (category.devices?.length ?? 0) > 0;
     const canDelete = !hasChildren && !hasDevices;
 
