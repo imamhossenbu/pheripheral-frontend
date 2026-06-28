@@ -7,7 +7,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import { api } from '@/lib/api';
 import {
-  Bell, Menu, Monitor, ShoppingCart,
+  Bell, LogOut, Menu, Monitor, ShoppingCart,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -29,6 +29,7 @@ export default function Navbar() {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+   const [showProfile, setShowProfile] = useState(false);
 
   const notifRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
@@ -214,53 +215,43 @@ export default function Navbar() {
               {/* Profile */}
               <div className="relative" ref={profileRef}>
                 <button
-                  onClick={() => setShowProfileMenu((p) => !p)}
-                  className="avatar avatar-sm cursor-pointer"
+                  onClick={() => setShowProfile(!showProfile)}
+                  className="flex items-center gap-2 p-1 rounded-lg hover:bg-surface-100 transition-colors"
                 >
-                  {initials}
+                  {user?.imageUrl ? (
+                    <img
+                      src={`${user.imageUrl}?t=${new Date().getTime()}`}
+                      alt="Profile"
+                      className="w-7 h-7 rounded-full object-cover border border-surface-200"
+                    />
+                  ) : (
+                    <div className="w-7 h-7 rounded-full bg-brand-500 text-white flex items-center justify-center text-[10px] font-bold">
+                      {initials}
+                    </div>
+                  )}
                 </button>
-
                 <AnimatePresence>
-                  {showProfileMenu && (
+                  {showProfile && (
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute right-0 mt-2 w-56 bg-[var(--color-surface-0)] border border-[var(--color-surface-300)] shadow-[var(--shadow-modal)] rounded-[var(--radius-md)] z-50 p-1.5"
+                      className="absolute right-0 mt-2 w-56 bg-surface-0 border border-surface-200 shadow-lg rounded-lg p-1.5 z-50"
                     >
-                      {/* User info */}
-                      <div className="px-3 py-2 mb-1 border-b border-[var(--color-surface-200)]">
-                        <p className="text-sm font-semibold text-[var(--color-text-primary)] truncate">
-                          {user.firstName} {user.lastName}
+                      <div className="px-3 py-2 border-b border-surface-100 mb-1">
+                        <p className="text-xs font-bold">
+                          {user?.firstName} {user?.lastName}
                         </p>
-                        <p className="text-caption truncate">{user.email}</p>
-                        <span className="badge badge-brand mt-1">{user.role}</span>
+                        <p className="text-[10px] text-text-muted">
+                          {user?.email}
+                        </p>
                       </div>
-
-                      <Link
-                        href="/profile"
-                        onClick={() => setShowProfileMenu(false)}
-                        className="flex items-center gap-2 px-3 py-2 text-sm rounded-[var(--radius-sm)] hover:bg-[var(--color-surface-100)] text-[var(--color-text-secondary)] transition-colors"
+                      <button
+                        onClick={logout}
+                        className="w-full flex items-center gap-2 px-3 py-2 text-xs text-danger-500 hover:bg-danger-50 rounded"
                       >
-                        My Profile
-                      </Link>
-                      <Link
-                        href={dashboardLink}
-                        onClick={() => setShowProfileMenu(false)}
-                        className="flex items-center gap-2 px-3 py-2 text-sm rounded-[var(--radius-sm)] hover:bg-[var(--color-surface-100)] text-[var(--color-text-secondary)] transition-colors"
-                      >
-                        Dashboard
-                      </Link>
-
-                      <div className="border-t border-[var(--color-surface-200)] mt-1 pt-1">
-                        <button
-                          onClick={() => { setShowProfileMenu(false); logout(); }}
-                          className="w-full text-left flex items-center gap-2 px-3 py-2 text-sm rounded-[var(--radius-sm)] hover:bg-[var(--color-danger-50)] text-[var(--color-danger-500)] transition-colors"
-                        >
-                          Sign Out
-                        </button>
-                      </div>
+                        <LogOut className="w-4 h-4" /> Sign Out
+                      </button>
                     </motion.div>
                   )}
                 </AnimatePresence>

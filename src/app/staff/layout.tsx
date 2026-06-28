@@ -1,4 +1,4 @@
-'use client'; 
+'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -24,12 +24,14 @@ export default function StaffLayout({
             {/* ─── SIDEBAR (LEFT) ─── */}
             <aside className="w-64 bg-surface-0 border-r border-surface-300 fixed h-full flex flex-col z-20">
                 {/* Brand Logo Area */}
-                <div className="h-16 flex items-center px-6 border-b border-surface-300 bg-surface-50">
-                    <span className="w-2.5 h-2.5 rounded-sm bg-brand-500 mr-2 block animate-pulse" />
-                    <span className="font-mono tracking-wider text-text-primary font-black uppercase text-lg">
-                        PERIPHEX
-                    </span>
-                </div>
+                <Link href={'/'}>
+                    <div className="h-16 flex items-center px-6 border-b border-surface-300 bg-surface-50">
+                        <span className="w-2.5 h-2.5 rounded-sm bg-brand-500 mr-2 block animate-pulse" />
+                        <span className="font-mono tracking-wider text-text-primary font-black uppercase text-lg">
+                            PERIPHEX
+                        </span>
+                    </div>
+                </Link>
 
                 {/* Sidebar Navigation Links */}
                 <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
@@ -45,8 +47,8 @@ export default function StaffLayout({
                                 key={n.href}
                                 href={n.href}
                                 className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all font-medium text-sm group ${isActive
-                                        ? 'bg-brand-50 text-brand-600 font-bold' // অ্যাক্টিভ স্টেট স্টাইল
-                                        : 'text-text-secondary hover:text-brand-600 hover:bg-brand-50/50' // ডিফল্ট বা ইন-অ্যাক্টিভ স্টাইল
+                                    ? 'bg-brand-50 text-brand-600 font-bold' // অ্যাক্টিভ স্টেট স্টাইল
+                                    : 'text-text-secondary hover:text-brand-600 hover:bg-brand-50/50' // ডিফল্ট বা ইন-অ্যাক্টিভ স্টাইল
                                     }`}
                             >
                                 <span className={`text-xl transition-all ${isActive ? 'grayscale-0 scale-105' : 'filter grayscale group-hover:grayscale-0'

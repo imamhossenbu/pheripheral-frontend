@@ -1,17 +1,13 @@
 import { fetchAPI, api } from "@/lib/api";
 // ─── TYPES ────────────────────────────────────────────────
 
-export type DeviceStatus =
-  | "AVAILABLE"
-  | "IN_MAINTENANCE"
-  | "DEPLOYED"
-  | "RETIRED";
-
 export interface DeviceImage {
   id: string;
+  deviceId?: string;
   url: string;
   isPrimary: boolean;
   order: number;
+  createdAt?: string;
 }
 
 export interface DeviceVariant {
@@ -30,27 +26,44 @@ export interface Category {
   name: string;
 }
 
+export type DeviceStatus =
+  | "AVAILABLE"
+  | "IN_MAINTENANCE"
+  | "DEPLOYED"
+  | "RETIRED";
+
 export interface Device {
   id: string;
   name: string;
   brand: string;
   model: string;
   serialNumber: string;
+
+  // একটাই type রাখো
   price: number;
+
   status: DeviceStatus;
+
   description: string;
   specifications: Record<string, any>;
   workingPrinciple: string;
+
   purchaseDate: string;
   warrantyExpiry: string;
-  categoryId: string;
+
+  categoryId?: string;
+
+  category?: Category;
+
   qrCodeUrl?: string;
   imageUrl?: string;
-  createdAt: string;
-  updatedAt: string;
-  category: Category;
+
+  createdAt?: string;
+  updatedAt?: string;
+
   images: DeviceImage[];
-  variants: DeviceVariant[];
+
+  variants?: DeviceVariant[];
 }
 
 export interface DeviceListResponse {

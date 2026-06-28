@@ -1,31 +1,32 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { fetchAPI } from "@/lib/api";
+import { Device } from "./device.api";
 
-export interface DeviceImage {
-  id: string;
-  deviceId: string;
-  url: string;
-  isPrimary: boolean;
-  order: number;
-  createdAt: string;
-}
+// export interface DeviceImage {
+//   id: string;
+//   deviceId: string;
+//   url: string;
+//   isPrimary: boolean;
+//   order: number;
+//   createdAt: string;
+// }
 
-export interface Device {
-  id: string;
-  name: string;
-  brand: string;
-  model: string;
-  serialNumber: string;
-  price: string;
-  status: "AVAILABLE" | "IN_MAINTENANCE" | "DEPLOYED" | "RETIRED" | string;
-  description: string;
-  specifications: Record<string, unknown>;
-  workingPrinciple: string;
-  purchaseDate: string;
-  warrantyExpiry: string;
-  category?: { id: string; name: string };
-  images: DeviceImage[];
-}
+// export interface Device {
+//   id: string;
+//   name: string;
+//   brand: string;
+//   model: string;
+//   serialNumber: string;
+//   price: string;
+//   status: "AVAILABLE" | "IN_MAINTENANCE" | "DEPLOYED" | "RETIRED" | string;
+//   description: string;
+//   specifications: Record<string, unknown>;
+//   workingPrinciple: string;
+//   purchaseDate: string;
+//   warrantyExpiry: string;
+//   category?: { id: string; name: string };
+//   images: DeviceImage[];
+// }
 
 export interface Review {
   id: string;

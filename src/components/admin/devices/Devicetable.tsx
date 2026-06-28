@@ -114,6 +114,7 @@ export default function DeviceTable({ initialData, categories, searchParams }: a
 
 function DeviceDetailDrawer({ device, onClose }: { device: Device; onClose: () => void }) {
     const primaryImage = device.images?.find(i => i.isPrimary) ?? device.images?.[0];
+    const variants = device.variants ?? [];
 
     return (
         <div className="modal-overlay" onClick={onClose}>
@@ -155,7 +156,7 @@ function DeviceDetailDrawer({ device, onClose }: { device: Device; onClose: () =
                 )}
 
                 {/* Variants */}
-                {device.variants?.length > 0 && (
+                {device?.variants?.length > 0 && (
                     <>
                         <div className="flex items-center gap-3 mb-3">
                             <span className="text-overline">Variants</span>

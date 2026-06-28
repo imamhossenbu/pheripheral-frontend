@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { userService } from "@/lib/api/UserApi";
+import { userService } from "@/lib/api/userApi";
 import {
   Loader2,
   Trash2,
@@ -272,11 +272,10 @@ export default function UserTable({ users: initialUsers, meta }: Props) {
                         handleToggleVerification(item.id, item.isVerified)
                       }
                       disabled={isUpdating}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
-                        item.isVerified
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${item.isVerified
                           ? "bg-green-50 text-green-700 border-green-200 hover:bg-green-100"
                           : "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100"
-                      }`}
+                        }`}
                     >
                       {item.isVerified ? (
                         <>

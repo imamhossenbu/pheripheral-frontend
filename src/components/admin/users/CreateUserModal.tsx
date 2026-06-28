@@ -14,7 +14,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import { userService } from "@/lib/api/UserApi";
+import { userService } from "@/lib/api/userApi";
 
 type Role = "ADMIN" | "STAFF" | "STUDENT";
 
@@ -24,25 +24,25 @@ const ROLES: {
   icon: React.ReactNode;
   desc: string;
 }[] = [
-  {
-    value: "STUDENT",
-    label: "Student",
-    icon: <GraduationCap className="w-4 h-4" />,
-    desc: "Can browse and borrow devices",
-  },
-  {
-    value: "STAFF",
-    label: "Staff",
-    icon: <Users className="w-4 h-4" />,
-    desc: "Can manage orders and inventory",
-  },
-  {
-    value: "ADMIN",
-    label: "Admin",
-    icon: <Shield className="w-4 h-4" />,
-    desc: "Full system access",
-  },
-];
+    {
+      value: "STUDENT",
+      label: "Student",
+      icon: <GraduationCap className="w-4 h-4" />,
+      desc: "Can browse and borrow devices",
+    },
+    {
+      value: "STAFF",
+      label: "Staff",
+      icon: <Users className="w-4 h-4" />,
+      desc: "Can manage orders and inventory",
+    },
+    {
+      value: "ADMIN",
+      label: "Admin",
+      icon: <Shield className="w-4 h-4" />,
+      desc: "Full system access",
+    },
+  ];
 
 interface Props {
   onClose: () => void;
@@ -153,9 +153,8 @@ export function CreateUserModal({ onClose }: Props) {
                   value={form.firstName}
                   onChange={(e) => set("firstName", e.target.value)}
                   placeholder="Rahim"
-                  className={`w-full px-3 py-2 text-sm rounded-lg border bg-white text-slate-800 placeholder-slate-300 outline-none transition-colors focus:ring-2 focus:ring-slate-200 ${
-                    errors.firstName ? "border-red-300" : "border-slate-200"
-                  }`}
+                  className={`w-full px-3 py-2 text-sm rounded-lg border bg-white text-slate-800 placeholder-slate-300 outline-none transition-colors focus:ring-2 focus:ring-slate-200 ${errors.firstName ? "border-red-300" : "border-slate-200"
+                    }`}
                 />
                 {errors.firstName && (
                   <p className="text-[11px] text-red-400 mt-1">
@@ -186,9 +185,8 @@ export function CreateUserModal({ onClose }: Props) {
                 value={form.email}
                 onChange={(e) => set("email", e.target.value)}
                 placeholder="rahim@university.edu"
-                className={`w-full px-3 py-2 text-sm rounded-lg border bg-white text-slate-800 placeholder-slate-300 outline-none transition-colors focus:ring-2 focus:ring-slate-200 ${
-                  errors.email ? "border-red-300" : "border-slate-200"
-                }`}
+                className={`w-full px-3 py-2 text-sm rounded-lg border bg-white text-slate-800 placeholder-slate-300 outline-none transition-colors focus:ring-2 focus:ring-slate-200 ${errors.email ? "border-red-300" : "border-slate-200"
+                  }`}
               />
               {errors.email && (
                 <p className="text-[11px] text-red-400 mt-1">{errors.email}</p>
@@ -206,9 +204,8 @@ export function CreateUserModal({ onClose }: Props) {
                   value={form.password}
                   onChange={(e) => set("password", e.target.value)}
                   placeholder="Min. 6 characters"
-                  className={`w-full px-3 py-2 pr-9 text-sm rounded-lg border bg-white text-slate-800 placeholder-slate-300 outline-none transition-colors focus:ring-2 focus:ring-slate-200 ${
-                    errors.password ? "border-red-300" : "border-slate-200"
-                  }`}
+                  className={`w-full px-3 py-2 pr-9 text-sm rounded-lg border bg-white text-slate-800 placeholder-slate-300 outline-none transition-colors focus:ring-2 focus:ring-slate-200 ${errors.password ? "border-red-300" : "border-slate-200"
+                    }`}
                 />
                 <button
                   type="button"
@@ -253,11 +250,10 @@ export function CreateUserModal({ onClose }: Props) {
                     key={r.value}
                     type="button"
                     onClick={() => set("role", r.value)}
-                    className={`flex flex-col items-center gap-1.5 px-3 py-3 rounded-xl border text-center transition-all ${
-                      form.role === r.value
+                    className={`flex flex-col items-center gap-1.5 px-3 py-3 rounded-xl border text-center transition-all ${form.role === r.value
                         ? "border-slate-800 bg-slate-800 text-white"
                         : "border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-50"
-                    }`}
+                      }`}
                   >
                     {r.icon}
                     <span className="text-xs font-semibold">{r.label}</span>

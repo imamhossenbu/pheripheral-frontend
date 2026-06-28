@@ -4,11 +4,13 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
-import { Device } from "@/lib/api/device.api";
 import { catalogApi, CategoryNode } from "@/lib/api/deviceApi";
 import CatalogSidebar from "@/components/device/CatalogSidebar";
 import CatalogContent from "@/components/device/CatalogContent";
 import DeviceDetailsModal from "@/components/device/DeviceDetailsModal";
+import { Device } from "@/lib/api/device.api";
+
+
 
 
 export default function CatalogPage() {

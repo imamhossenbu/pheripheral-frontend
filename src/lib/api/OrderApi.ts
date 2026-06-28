@@ -6,6 +6,13 @@ import { fetchAPI, serverFetchAPI, api } from "@/lib/api";
 export type OrderStatus = "PENDING" | "PROCESSING" | "COMPLETED" | "CANCELLED";
 export type PaymentStatus = "UNPAID" | "PARTIAL" | "PAID" | "REFUNDED";
 
+export interface Invoice {
+  id: string;
+  invoiceNumber: string;
+  status: string;
+  createdAt: string;
+}
+
 export interface OrderItem {
   id: string;
   deviceId: string;
@@ -52,6 +59,7 @@ export interface Order {
   };
   items: OrderItem[];
   payments: Payment[];
+  invoice?: Invoice;
 }
 
 export interface OrderListResponse {

@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { fetchAPI } from "@/lib/api";
+import { Device } from "./device.api";
 
 export interface CategoryNode {
   id: string;
@@ -8,34 +9,34 @@ export interface CategoryNode {
   subCategories?: CategoryNode[];
 }
 
-export interface DeviceImage {
-  id: string;
-  deviceId: string;
-  url: string;
-  isPrimary: boolean;
-  order: number;
-  createdAt: string;
-}
+// export interface DeviceImage {
+//   id: string;
+//   deviceId: string;
+//   url: string;
+//   isPrimary: boolean;
+//   order: number;
+//   createdAt: string;
+// }
 
-export interface Device {
-  id: string;
-  name: string;
-  brand: string;
-  model: string;
-  serialNumber: string;
-  price: string;
-  status: "AVAILABLE" | "IN_MAINTENANCE" | "DEPLOYED" | "RETIRED";
-  description: string;
-  specifications: any;
-  workingPrinciple: string;
-  purchaseDate: string;
-  warrantyExpiry: string;
-  categoryId: string;
-  category: { id: string; name: string };
-  createdAt: string;
-  images: DeviceImage[];
-  qrCodeUrl?: string | null;
-}
+// export interface Device {
+//   id: string;
+//   name: string;
+//   brand: string;
+//   model: string;
+//   serialNumber: string;
+//   price: string;
+//   status: "AVAILABLE" | "IN_MAINTENANCE" | "DEPLOYED" | "RETIRED";
+//   description: string;
+//   specifications: any;
+//   workingPrinciple: string;
+//   purchaseDate: string;
+//   warrantyExpiry: string;
+//   categoryId: string;
+//   category: { id: string; name: string };
+//   createdAt: string;
+//   images: DeviceImage[];
+//   qrCodeUrl?: string | null;
+// }
 
 export interface InventoryLog {
   id: string;
