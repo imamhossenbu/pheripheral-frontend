@@ -139,6 +139,9 @@ function AdminTopbar({ onMenuToggle }: { onMenuToggle: () => void }) {
   // this effect is used to close the notification and profile dropdowns when clicking outside of them
 
   // click outside close
+
+  //  sdjksdddddddddddddddddddddddddddddddddddddddddqtyaasghassa
+
   useEffect(() => {
     function handle(e: MouseEvent) {
       if (notifRef.current && !notifRef.current.contains(e.target as Node))
